@@ -4,6 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Happy Birthday Hwaida Moustafa 💜✨</title>
+  <meta name="description" content="دعوة احتفال خاصة لعيد ميلاد أستاذة Hwaida Moustafa — افتحي التهنئة واطفي الشمع ✨🎂">
+  <meta name="theme-color" content="#120421">
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hwaida-birthday.vercel.app/">
+  <meta property="og:title" content="Happy Birthday Hwaida Moustafa 💜👑">
+  <meta property="og:description" content="دعوة احتفال خاصة لعيد ميلاد أستاذة Hwaida Moustafa — افتحي التهنئة واطفي الشمع ✨🎂">
+  <meta property="og:image" content="https://hwaida-birthday.vercel.app/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Happy Birthday Hwaida Moustafa 💜👑">
+  <meta name="twitter:description" content="دعوة احتفال خاصة لعيد ميلاد أستاذة Hwaida Moustafa ✨🎂">
+  <meta name="twitter:image" content="https://hwaida-birthday.vercel.app/og-preview.jpg">
+  <!-- Custom Royal Crown Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%23581c87'/%3E%3Cstop offset='100%25' stop-color='%23120421'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='31' fill='url(%23bg)' stroke='%23f8e3b0' stroke-width='2'/%3E%3Cpath d='M16 42L12 24l11 8 9-14 9 14 11-8-4 18H16z' fill='%23ffdf8e' stroke='%23fff9e6' stroke-width='1.2' stroke-linejoin='round'/%3E%3Crect x='16' y='44' width='32' height='4' rx='2' fill='%23e6c27a'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -600,6 +616,168 @@
       backdrop-filter: blur(8px);
     }
 
+    .btn-letter {
+      grid-column: 1 / -1;
+      background: rgba(255, 223, 142, 0.12);
+      color: #fff3cc;
+      border: 1px solid rgba(248, 227, 176, 0.45);
+      backdrop-filter: blur(8px);
+      padding: 0.68rem 1rem;
+      font-size: 0.88rem;
+    }
+
+    /* Floating Letter Quick Button (Top Right) */
+    .letter-fab {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 120;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(230, 194, 122, 0.38);
+      color: var(--gold-bright);
+      font-size: 1.05rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .letter-fab:active {
+      transform: scale(0.92);
+    }
+
+    /* Appreciation Letter Modal */
+    #letter-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 1, 13, 0.78);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    #letter-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(160deg, rgba(43, 12, 73, 0.96) 0%, rgba(18, 4, 33, 0.98) 100%);
+      border: 1.5px solid rgba(248, 227, 176, 0.55);
+      border-radius: 24px;
+      padding: 1.65rem 1.45rem 1.45rem;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 36px rgba(168, 85, 247, 0.25);
+      transform: translateY(16px) scale(0.96);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #letter-modal.open .letter-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-close {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(248, 227, 176, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-bright);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-crown {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+      filter: drop-shadow(0 0 12px rgba(255, 223, 142, 0.6));
+    }
+
+    .letter-heading {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #fff6d6;
+      margin-bottom: 0.85rem;
+    }
+
+    .letter-body {
+      font-size: 0.96rem;
+      line-height: 1.9;
+      color: #f4ecfc;
+      margin-bottom: 1.15rem;
+    }
+
+    .letter-sign {
+      display: inline-block;
+      padding-top: 0.7rem;
+      border-top: 1px solid rgba(248, 227, 176, 0.28);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    /* Balloon Wishes Progress Counter */
+    .wish-progress-wrap {
+      margin-top: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .wish-counter-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff3cc;
+      background: rgba(255, 223, 142, 0.14);
+      border: 1px solid rgba(248, 227, 176, 0.38);
+      padding: 0.18rem 0.75rem;
+      border-radius: 99px;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .wish-counter-pill.complete {
+      background: linear-gradient(135deg, rgba(248, 227, 176, 0.32), rgba(168, 85, 247, 0.38));
+      border-color: #ffdf8e;
+      color: #ffffff;
+    }
+
+    .wish-progress-track {
+      width: 180px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .wish-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #c084fc, #ffdf8e);
+      border-radius: 99px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     /* =====================================
        STEP 2: DEDICATED BALLOONS & WISHES MODE
     ===================================== */
@@ -806,6 +984,7 @@
   <div class="room-light"></div>
   <canvas id="fx-canvas"></canvas>
   <button class="sound-btn" id="sound-btn" onclick="toggleSound()" title="الصوت">🔊</button>
+  <button class="letter-fab" id="letter-fab" onclick="openLetterModal()" title="رسالة تقدير">💌</button>
   <div class="credit-signature" dir="ltr">By Ezzat</div>
 
   <!-- STEP 0: VELVET INVITATION SEAL -->
@@ -831,7 +1010,7 @@
         تمنياتنا لكِ بعام جديد كله نجاح وسعادة وراحة بال.
       </div>
       <div class="message-sub" id="msg-sub">
-        🕯️ اطفي كل شمعة بضغطة عليها (أو بالنفخ) عشان تفتحي فقرة البلالين!
+        ✨ اتمني أمنية حلوة في سرك.. واطفي الشمع بضغطة أو بالنفخ 🕯️💨
       </div>
     </div>
 
@@ -901,6 +1080,7 @@
     <div class="controls">
       <button class="btn btn-gold" id="blow-btn" onclick="startMicBlow()">اطفي الشمع بالنفخ 💨</button>
       <button class="btn btn-purple" id="to-balloons-btn" onclick="openBalloonsStage()">فقرة البلالين 🎈</button>
+      <button class="btn btn-letter" onclick="openLetterModal()">💌 رسالة تقدير خاصة</button>
     </div>
   </main>
 
@@ -908,7 +1088,13 @@
   <section id="balloons-stage">
     <div class="balloons-header">
       <div class="balloons-title">🎈 فقرة البلالين والأمنيات</div>
-      <div class="balloons-sub">فرقعي أي بالونة عشان تظهرلك دعوة حلوة ✨</div>
+      <div class="balloons-sub">فرقعي 5 بلالين عشان تفتحي المفاجأة الختامية ✨</div>
+      <div class="wish-progress-wrap">
+        <div class="wish-counter-pill" id="wish-counter-pill">✨ الأمنيات: 0 / 5</div>
+        <div class="wish-progress-track">
+          <div class="wish-progress-fill" id="wish-progress-fill"></div>
+        </div>
+      </div>
     </div>
 
     <!-- Balloons float in the middle, NEVER blocking top header or bottom buttons -->
@@ -925,6 +1111,21 @@
     </div>
   </section>
 
+  <!-- APPRECIATION LETTER MODAL -->
+  <div id="letter-modal" onclick="closeLetterModal(event)">
+    <div class="letter-card" onclick="event.stopPropagation()">
+      <button class="letter-close" onclick="closeLetterModal()" title="إغلاق">✕</button>
+      <div class="letter-crown">👑</div>
+      <h3 class="letter-heading">إلى أستاذة Hwaida Moustafa</h3>
+      <p class="letter-body">
+        في يوم عيد ميلادك، حبيت أقولك كل سنة وإنتي بألف خير وصحة وسعادة 💜<br>
+        وجودك كـ Manager بيفرق معانا كل يوم؛ بقيادتك الراقية، ودعمك المستمر، وروحك الإيجابية اللي بتخلي الشغل أجمل وأريح.<br>
+        تمنياتي لكِ بعام جديد مليان نجاحات أكبر، وراحة بال، وأيام حلوة تفرح قلبك دايماً ✨
+      </p>
+      <div class="letter-sign">مع خالص التقدير والاحترام — Ezzat 💜</div>
+    </div>
+  </div>
+
   <script>
     /* =====================================
        1. Soft Audio Synthesizer
@@ -940,9 +1141,56 @@
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     }
 
+    let melodyNodes = [];
+
+    function stopMelody() {
+      melodyNodes.forEach(node => {
+        try { node.stop(); } catch (_) {}
+      });
+      melodyNodes = [];
+    }
+
     function toggleSound() {
       soundOn = !soundOn;
       document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+      if (!soundOn) stopMelody();
+    }
+
+    function playPianoNote(freq, dur = 0.55, vol = 0.1, delay = 0) {
+      if (!soundOn || !audioCtx) return;
+      const t = audioCtx.currentTime + delay;
+
+      // Warm music-box / soft piano blend: fundamental triangle + gentle octave sine
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2200, t);
+      filter.connect(audioCtx.destination);
+
+      const osc1 = audioCtx.createOscillator();
+      const g1 = audioCtx.createGain();
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, t);
+      g1.gain.setValueAtTime(0.001, t);
+      g1.gain.linearRampToValueAtTime(vol, t + 0.025);
+      g1.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      osc1.connect(g1);
+      g1.connect(filter);
+      osc1.start(t);
+      osc1.stop(t + dur + 0.05);
+
+      const osc2 = audioCtx.createOscillator();
+      const g2 = audioCtx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, t);
+      g2.gain.setValueAtTime(0.001, t);
+      g2.gain.linearRampToValueAtTime(vol * 0.22, t + 0.015);
+      g2.gain.exponentialRampToValueAtTime(0.0005, t + dur * 0.65);
+      osc2.connect(g2);
+      g2.connect(filter);
+      osc2.start(t);
+      osc2.stop(t + dur + 0.05);
+
+      melodyNodes.push(osc1, osc2);
     }
 
     function playTone(freq, dur = 0.45, type = 'sine', vol = 0.1, delay = 0) {
@@ -962,9 +1210,61 @@
     }
 
     function playBirthdayMelody() {
-      const notes = [392.00, 392.00, 440.00, 392.00, 523.25, 493.88];
-      const times = [0, 0.25, 0.5, 0.82, 1.14, 1.48];
-      notes.forEach((n, i) => playTone(n, 0.55, 'sine', 0.12, times[i]));
+      if (!soundOn || !audioCtx) return;
+      stopMelody();
+      // Full 4-phrase "Happy Birthday" in C major
+      const melody = [
+        // Happy birthday to you
+        { f: 392.00, t: 0.00, d: 0.28 },
+        { f: 392.00, t: 0.28, d: 0.22 },
+        { f: 440.00, t: 0.52, d: 0.48 },
+        { f: 392.00, t: 1.02, d: 0.48 },
+        { f: 523.25, t: 1.52, d: 0.48 },
+        { f: 493.88, t: 2.02, d: 0.92 },
+        // Happy birthday to you
+        { f: 392.00, t: 3.05, d: 0.28 },
+        { f: 392.00, t: 3.33, d: 0.22 },
+        { f: 440.00, t: 3.57, d: 0.48 },
+        { f: 392.00, t: 4.07, d: 0.48 },
+        { f: 587.33, t: 4.57, d: 0.48 },
+        { f: 523.25, t: 5.07, d: 0.92 },
+        // Happy birthday dear Hwaida
+        { f: 392.00, t: 6.10, d: 0.28 },
+        { f: 392.00, t: 6.38, d: 0.22 },
+        { f: 783.99, t: 6.62, d: 0.48 },
+        { f: 659.25, t: 7.12, d: 0.48 },
+        { f: 523.25, t: 7.62, d: 0.48 },
+        { f: 493.88, t: 8.12, d: 0.48 },
+        { f: 440.00, t: 8.62, d: 0.85 },
+        // Happy birthday to you
+        { f: 698.46, t: 9.60, d: 0.28 },
+        { f: 698.46, t: 9.88, d: 0.22 },
+        { f: 659.25, t: 10.12, d: 0.48 },
+        { f: 523.25, t: 10.62, d: 0.48 },
+        { f: 587.33, t: 11.12, d: 0.48 },
+        { f: 523.25, t: 11.62, d: 1.25 }
+      ];
+
+      // Soft warm bass accompaniment chords
+      const chords = [
+        { f: 261.63, t: 0.52, d: 1.4 },
+        { f: 196.00, t: 2.02, d: 1.4 },
+        { f: 196.00, t: 3.57, d: 1.4 },
+        { f: 261.63, t: 5.07, d: 1.4 },
+        { f: 261.63, t: 6.62, d: 1.4 },
+        { f: 174.61, t: 8.62, d: 1.3 },
+        { f: 196.00, t: 10.12, d: 1.3 },
+        { f: 261.63, t: 11.62, d: 1.4 }
+      ];
+
+      melody.forEach(n => playPianoNote(n.f, n.d + 0.25, 0.11, n.t));
+      chords.forEach(c => playPianoNote(c.f, c.d, 0.045, c.t));
+    }
+
+    function playGrandFanfare() {
+      if (!soundOn || !audioCtx) return;
+      const arpeggio = [523.25, 659.25, 783.99, 1046.50];
+      arpeggio.forEach((f, idx) => playPianoNote(f, 0.9, 0.11, idx * 0.11));
     }
 
     function playBalloonPop() {
@@ -1279,7 +1579,7 @@
       document.getElementById('blow-btn').textContent = 'اطفي الشمع بالنفخ 💨';
       updateMessage(
         'كل سنة وإنتي بألف خير وصحة وتألق يا أستاذة Hwaida 💜<br>تمنياتنا لكِ بعام جديد كله نجاح وسعادة وراحة بال.',
-        '🕯️ الشمع نوّر تاني.. اطفيهم واحدة واحدة أو بالنفخ!'
+        '✨ اتمني أمنية جديدة في سرك.. واطفي الشمع بضغطة أو بالنفخ 🕯️💨'
       );
       playTone(620, 0.28, 'sine', 0.09);
     }
@@ -1320,7 +1620,7 @@
         blowProgress = 0;
         document.getElementById('mic-bar-wrap').classList.add('active');
         document.getElementById('blow-btn').textContent = 'انفخي دلوقتي 💨';
-        document.getElementById('msg-sub').textContent = '🎤 المايك شغال.. انفخي بهدوء ناحية الموبايل 💨';
+        document.getElementById('msg-sub').textContent = '✨ اتمني أمنيتك وانفخي بهدوء ناحية الموبايل 💨';
 
         function listen() {
           if (!micActive || litCandles.size === 0) return;
@@ -1407,6 +1707,55 @@
     ];
 
     let wishCounter = 0;
+    const WISH_GOAL = 5;
+    let balloonFinaleTriggered = false;
+
+    function updateWishProgress() {
+      const shown = Math.min(wishCounter, WISH_GOAL);
+      const pill = document.getElementById('wish-counter-pill');
+      const fill = document.getElementById('wish-progress-fill');
+      const pct = Math.min(100, (shown / WISH_GOAL) * 100);
+      if (fill) fill.style.width = pct + '%';
+      if (pill) {
+        if (wishCounter >= WISH_GOAL) {
+          pill.textContent = `🎉 اكتملت الأمنيات! (${wishCounter} ✨)`;
+          pill.classList.add('complete');
+        } else {
+          pill.textContent = `✨ الأمنيات: ${shown} / ${WISH_GOAL}`;
+        }
+      }
+    }
+
+    function triggerBalloonsFinale() {
+      balloonFinaleTriggered = true;
+      playGrandFanfare();
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      launchFirework(w * 0.2, h * 0.28, 60);
+      setTimeout(() => launchFirework(w * 0.8, h * 0.28, 60), 220);
+      setTimeout(() => launchFirework(w * 0.5, h * 0.22, 75), 440);
+      setTimeout(() => {
+        burstConfetti(w * 0.35, h * 0.4, 40);
+        burstConfetti(w * 0.65, h * 0.4, 40);
+      }, 650);
+
+      const banner = document.getElementById('balloon-wish-banner');
+      banner.textContent = '👑 مبروك! جمعتي كل الأمنيات يا أستاذة Hwaida.. عقبال مليون سنة من النجاح والتألق والفرح 💜✨';
+      banner.classList.remove('pop');
+      void banner.offsetWidth;
+      banner.classList.add('pop');
+    }
+
+    function openLetterModal() {
+      ensureAudio();
+      playTone(659.25, 0.28, 'sine', 0.08);
+      document.getElementById('letter-modal').classList.add('open');
+    }
+
+    function closeLetterModal(e) {
+      if (e && e.target && e.target.id !== 'letter-modal') return;
+      document.getElementById('letter-modal').classList.remove('open');
+    }
 
     function spawnBalloon(delayMs = 0) {
       setTimeout(() => {
@@ -1452,13 +1801,18 @@
 
           const msg = balloonWishes[wishCounter % balloonWishes.length];
           wishCounter++;
+          updateWishProgress();
 
-          // Show clearly in the bottom banner
-          const banner = document.getElementById('balloon-wish-banner');
-          banner.textContent = msg;
-          banner.classList.remove('pop');
-          void banner.offsetWidth;
-          banner.classList.add('pop');
+          if (wishCounter === WISH_GOAL && !balloonFinaleTriggered) {
+            triggerBalloonsFinale();
+          } else {
+            // Show clearly in the bottom banner
+            const banner = document.getElementById('balloon-wish-banner');
+            banner.textContent = msg;
+            banner.classList.remove('pop');
+            void banner.offsetWidth;
+            banner.classList.add('pop');
+          }
 
           // Also show floating sparkle text
           const floatEl = document.createElement('div');
@@ -1489,7 +1843,7 @@
     // Background fireworks tap
     document.addEventListener('pointerdown', (e) => {
       if (!started) return;
-      if (e.target.closest('button') || e.target.closest('.candle') || e.target.closest('.balloon-wrap')) return;
+      if (e.target.closest('button') || e.target.closest('.candle') || e.target.closest('.balloon-wrap') || e.target.closest('#letter-modal')) return;
       ensureAudio();
       playTone(720 + Math.random() * 200, 0.14, 'sine', 0.06);
       launchFirework(e.clientX, e.clientY, 38);
